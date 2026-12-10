@@ -4,7 +4,7 @@ apiVersion: v3.0.2
 kind: DataContract
 id: urn:drl:contract:nyc-taxi
 name: nyc_taxi
-version: 0.1.0
+version: 0.2.0
 status: draft          # dbt build 로 계약 강제를 확인한 뒤 active
 domain: mobility
 dataProduct: nyc_taxi
