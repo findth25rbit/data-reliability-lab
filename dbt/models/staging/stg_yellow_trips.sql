@@ -15,7 +15,6 @@ select
     fare_amount::numeric(12, 2)            as fare_amount,
     extra::numeric(12, 2)                  as extra,
     mta_tax::numeric(12, 2)                as mta_tax,
-    tip_amount::numeric(12, 2)             as tip_amount,
     tolls_amount::numeric(12, 2)           as tolls_amount,
     improvement_surcharge::numeric(12, 2)  as improvement_surcharge,
     congestion_surcharge::numeric(12, 2)   as congestion_surcharge,

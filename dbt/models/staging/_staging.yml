@@ -50,9 +50,6 @@ models:
       - name: mta_tax
         data_type: numeric(12,2)
         constraints: [{type: not_null}]
-      - name: tip_amount
-        data_type: numeric(12,2)
-        constraints: [{type: not_null}]
       - name: tolls_amount
         data_type: numeric(12,2)
         constraints: [{type: not_null}]

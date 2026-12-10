@@ -53,7 +53,6 @@ schema:
       - {name: fare_amount, logicalType: number, physicalType: "numeric(12,2)", required: true}
       - {name: extra, logicalType: number, physicalType: "numeric(12,2)", required: true}
       - {name: mta_tax, logicalType: number, physicalType: "numeric(12,2)", required: true}
-      - {name: tip_amount, logicalType: number, physicalType: "numeric(12,2)", required: true}
       - {name: tolls_amount, logicalType: number, physicalType: "numeric(12,2)", required: true}
       - {name: improvement_surcharge, logicalType: number, physicalType: "numeric(12,2)", required: true}
       - {name: congestion_surcharge, logicalType: number, physicalType: "numeric(12,2)", required: false}
