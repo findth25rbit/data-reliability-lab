@@ -1,0 +1,85 @@
+# contracts/nyc_taxi.odcs.yaml 과 같아야 한다. scripts/check_contract_sync.py 가 CI 에서 비교한다.
+version: 2
+
+models:
+  - name: stg_yellow_trips
+    description: 운행 1건 = 1행
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: trip_sk
+        data_type: text
+        constraints: [{type: not_null}, {type: primary_key}]
+      - name: service_month
+        data_type: date
+        constraints: [{type: not_null}]
+      - name: vendor_id
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: pickup_at
+        data_type: timestamp
+        constraints: [{type: not_null}]
+      - name: dropoff_at
+        data_type: timestamp
+        constraints: [{type: not_null}]
+      - name: passenger_count
+        data_type: integer
+      - name: trip_distance
+        data_type: double precision
+        constraints: [{type: not_null}]
+      - name: ratecode_id
+        data_type: integer
+      - name: store_and_fwd_flag
+        data_type: text
+      - name: pu_location_id
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: do_location_id
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: payment_type
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: fare_amount
+        data_type: numeric(10,2)
+        constraints: [{type: not_null}]
+      - name: extra
+        data_type: numeric(10,2)
+      - name: mta_tax
+        data_type: numeric(10,2)
+      - name: tip_amount
+        data_type: numeric(10,2)
+      - name: tolls_amount
+        data_type: numeric(10,2)
+      - name: improvement_surcharge
+        data_type: numeric(10,2)
+      - name: congestion_surcharge
+        data_type: numeric(10,2)
+      - name: airport_fee
+        data_type: numeric(10,2)
+      - name: cbd_congestion_fee
+        data_type: numeric(10,2)
+      - name: total_amount
+        data_type: numeric(10,2)
+        constraints: [{type: not_null}]
+      - name: source_file
+        data_type: text
+        constraints: [{type: not_null}]
+
+  - name: taxi_zones
+    description: 택시 구역 1개 = 1행
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: location_id
+        data_type: integer
+        constraints: [{type: not_null}, {type: primary_key}]
+      - name: borough
+        data_type: text
+        constraints: [{type: not_null}]
+      - name: zone
+        data_type: text
+      - name: service_zone
+        data_type: text

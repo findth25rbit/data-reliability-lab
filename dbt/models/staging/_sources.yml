@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: ingestion/load_sample.py 가 채우는 적재 계층. 계약 대상이 아니다 (docs/adr/0007).
+    tables:
+      - name: yellow_trips
+        description: TLC Yellow Taxi 월별 parquet 의 표본. 컬럼명만 소문자로 통일한 원본 모양.
+      - name: ingest_manifest
+        description: 파일별 적재 기록 (해시값, 행 수, 원래 컬럼명·타입)

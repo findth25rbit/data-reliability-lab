@@ -1,0 +1,21 @@
+# 1단계는 Postgres 만 띄운다 (docs/adr/0010 참고)
+services:
+  postgres:
+    image: postgres:16
+    container_name: drl-postgres
+    environment:
+      POSTGRES_DB: ${DRL_PG_DATABASE:-drl}
+      POSTGRES_USER: ${DRL_PG_USER:-drl}
+      POSTGRES_PASSWORD: ${DRL_PG_PASSWORD:-drl_local_only}
+    ports:
+      - "${DRL_PG_PORT:-5432}:5432"
+    volumes:
+      - drl_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DRL_PG_USER:-drl} -d ${DRL_PG_DATABASE:-drl}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  drl_pgdata:

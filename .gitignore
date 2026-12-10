@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# data-reliability-lab
+data/raw/
+data/tmp/
+*.duckdb
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/.user.yml

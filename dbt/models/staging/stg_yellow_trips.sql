@@ -1,0 +1,26 @@
+-- 운행 1건 = 1행. 이름·타입만 정리하고 값은 고치거나 지우지 않는다 (docs/adr/0008).
+select
+    trip_sk::text                          as trip_sk,
+    service_month::date                    as service_month,
+    vendorid::integer                      as vendor_id,
+    tpep_pickup_datetime::timestamp        as pickup_at,
+    tpep_dropoff_datetime::timestamp       as dropoff_at,
+    passenger_count::integer               as passenger_count,
+    trip_distance::double precision        as trip_distance,
+    ratecodeid::integer                    as ratecode_id,
+    store_and_fwd_flag::text               as store_and_fwd_flag,
+    pulocationid::integer                  as pu_location_id,
+    dolocationid::integer                  as do_location_id,
+    payment_type::integer                  as payment_type,
+    fare_amount::numeric(10, 2)            as fare_amount,
+    extra::numeric(10, 2)                  as extra,
+    mta_tax::numeric(10, 2)                as mta_tax,
+    tip_amount::numeric(10, 2)             as tip_amount,
+    tolls_amount::numeric(10, 2)           as tolls_amount,
+    improvement_surcharge::numeric(10, 2)  as improvement_surcharge,
+    congestion_surcharge::numeric(10, 2)   as congestion_surcharge,
+    airport_fee::numeric(10, 2)            as airport_fee,
+    cbd_congestion_fee::numeric(10, 2)     as cbd_congestion_fee,
+    total_amount::numeric(10, 2)           as total_amount,
+    source_file::text                      as source_file
+from {{ source('raw', 'yellow_trips') }}

@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  contract:
+    name: 계약 검사
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: 의존성 설치
+        run: uv sync
+
+      # 관문 1: 계약 문법
+      - name: 계약 문법 검사
+        run: uvx --from datacontract-cli datacontract lint contracts/nyc_taxi.odcs.yaml
+
+      # 관문 2: 계약 ↔ dbt yml 일치
+      - name: 계약과 dbt yml 일치 검사
+        run: uv run python scripts/check_contract_sync.py
+
+      # 관문 3: main 대비 파괴적 변경과 버전 규칙
+      - name: 파괴적 변경 검사
+        if: github.event_name == 'pull_request'
+        run: |
+          git show "origin/${{ github.base_ref }}:contracts/nyc_taxi.odcs.yaml" > "$RUNNER_TEMP/base.yaml" 2>/dev/null || : > "$RUNNER_TEMP/base.yaml"
+          uv run python scripts/check_breaking_change.py "$RUNNER_TEMP/base.yaml" contracts/nyc_taxi.odcs.yaml
+
+  # 관문 4(소형 표본으로 dbt build)와 관문 5(datacontract test)는
+  # tests/fixtures/ 에 표본이 생기는 3주차에 추가한다. README 의 "1단계 진행 상태" 참고.
