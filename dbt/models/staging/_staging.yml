@@ -42,27 +42,34 @@ models:
         data_type: integer
         constraints: [{type: not_null}]
       - name: fare_amount
-        data_type: numeric(10,2)
+        data_type: numeric(12,2)
         constraints: [{type: not_null}]
       - name: extra
-        data_type: numeric(10,2)
-      - name: mta_tax
-        data_type: numeric(10,2)
-      - name: tip_amount
-        data_type: numeric(10,2)
-      - name: tolls_amount
-        data_type: numeric(10,2)
-      - name: improvement_surcharge
-        data_type: numeric(10,2)
-      - name: congestion_surcharge
-        data_type: numeric(10,2)
-      - name: airport_fee
-        data_type: numeric(10,2)
-      - name: cbd_congestion_fee
-        data_type: numeric(10,2)
-      - name: total_amount
-        data_type: numeric(10,2)
+        data_type: numeric(12,2)
         constraints: [{type: not_null}]
+      - name: mta_tax
+        data_type: numeric(12,2)
+        constraints: [{type: not_null}]
+      - name: tip_amount
+        data_type: numeric(12,2)
+        constraints: [{type: not_null}]
+      - name: tolls_amount
+        data_type: numeric(12,2)
+        constraints: [{type: not_null}]
+      - name: improvement_surcharge
+        data_type: numeric(12,2)
+        constraints: [{type: not_null}]
+      - name: congestion_surcharge
+        data_type: numeric(12,2)
+      - name: airport_fee
+        data_type: numeric(12,2)
+      - name: cbd_congestion_fee
+        data_type: numeric(12,2)
+      - name: total_amount
+        data_type: numeric(12,2)
+        constraints: [{type: not_null}]
+      - name: request_source
+        data_type: text
       - name: source_file
         data_type: text
         constraints: [{type: not_null}]

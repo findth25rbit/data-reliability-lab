@@ -24,3 +24,4 @@ yellow_trips:
   congestion_surcharge: DOUBLE
   airport_fee: DOUBLE
   cbd_congestion_fee: DOUBLE
+  request_source: VARCHAR
