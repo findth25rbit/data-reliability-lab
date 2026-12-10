@@ -1,0 +1,20 @@
+[project]
+name = "data-reliability-lab"
+version = "0.1.0"
+description = "데이터 신뢰성 실습 레포: 데이터 계약 → 검증 자동화 → 관측성 → LLM 평가"
+requires-python = ">=3.10"
+dependencies = [
+    "duckdb>=1.1",
+    "psycopg[binary]>=3.2",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dbt = [
+    "dbt-core>=1.8",
+    "dbt-postgres>=1.8",
+]
+
+[tool.uv]
+package = false

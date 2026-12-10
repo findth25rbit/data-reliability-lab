@@ -1,0 +1,14 @@
+# 접속 정보는 환경변수에서 읽는다 (.env.example 참고). 비밀번호를 이 파일에 적지 말 것.
+# 실행: dbt build --project-dir dbt --profiles-dir dbt
+drl:
+  target: local
+  outputs:
+    local:
+      type: postgres
+      host: "{{ env_var('DRL_PG_HOST', 'localhost') }}"
+      port: "{{ env_var('DRL_PG_PORT', '5432') | int }}"
+      dbname: "{{ env_var('DRL_PG_DATABASE', 'drl') }}"
+      user: "{{ env_var('DRL_PG_USER', 'drl') }}"
+      password: "{{ env_var('DRL_PG_PASSWORD') }}"
+      schema: staging
+      threads: 4

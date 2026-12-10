@@ -1,0 +1,18 @@
+name: drl
+version: "0.1.0"
+config-version: 2
+profile: drl
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  drl:
+    staging:
+      +materialized: table   # 제약조건(not null, PK)은 view 에 걸 수 없다
+
+seeds:
+  drl:
+    +quote_columns: false    # LocationID → locationid 로 접힌다
