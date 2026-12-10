@@ -74,6 +74,7 @@ uv run python scripts/check_breaking_change.py <기준 계약> contracts/nyc_tax
 
 - [x] 레포 뼈대, 계약 초안(`draft`), 적재 스크립트, 스테이징 모델
 - [x] CI 관문 1~3 (문법, 계약↔dbt 일치, 파괴적 변경)
+- [x] main 보호 규칙 (PR과 계약 검사 통과 필수). 켜게 된 경위는 [사후 분석](docs/postmortems/2026-12-10-ci-failed-pr-merged.md)
 - [ ] 1주차: 원본 다운로드, 프로파일링(`docs/profiling/`), 계약 확정 → `active`
 - [ ] 2주차: 표본 적재, `dbt build`로 계약 강제 확인
 - [ ] 3주차: CI용 표본, CI 관문 4~5 (`dbt build`, `datacontract test`), 실패 증빙 PR 3건
