@@ -34,3 +34,4 @@ CI 관문:
 ## 영향
 - 관문 1~3은 레포 뼈대와 함께 넣는다. 관문 4~5는 CI용 표본이 생기는 3주차에 추가한다.
 - 관문 3은 직접 만든 스크립트(`scripts/check_breaking_change.py`)로 시작한다. `datacontract-cli`의 변경 비교 기능이 ODCS에서 쓸 만하면 바꾼다.
+- 검사 결과는 main 보호 규칙으로 강제한다. 검사만 있고 강제가 없어 실패한 PR이 병합된 일이 있었다. ([사후 분석](../postmortems/2026-12-10-ci-failed-pr-merged.md))
