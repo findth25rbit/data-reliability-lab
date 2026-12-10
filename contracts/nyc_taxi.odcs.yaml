@@ -5,12 +5,12 @@ kind: DataContract
 id: urn:drl:contract:nyc-taxi
 name: nyc_taxi
 version: 0.1.0
-status: draft          # 1주차 프로파일링으로 필수 여부·타입을 확정한 뒤 active
+status: draft          # dbt build 로 계약 강제를 확인한 뒤 active
 domain: mobility
 dataProduct: nyc_taxi
 description:
   purpose: NYC Yellow Taxi 운행 건별 기록과 구역 표를 정리한 스테이징 계층. 하류 마트와 검증 규칙의 입력.
-  limitations: 운행 표는 원본의 5% 표본. 값 이상(음수 요금, 해당 월을 벗어난 날짜)은 지우지 않고 그대로 둔다.
+  limitations: 운행 표는 원본의 5% 표본. 값 이상(음수 요금, 해당 월을 벗어난 날짜)은 지우지 않고 그대로 둔다. 승객 수 등 다섯 컬럼은 최근 달에서 30% 안팎이 비어 있다.
   usage: 요금·거리 값의 타당성은 이 계약이 보장하지 않는다. 2단계 검증 결과를 함께 볼 것.
 
 team:
@@ -50,18 +50,20 @@ schema:
       - {name: pu_location_id, logicalType: integer, physicalType: integer, required: true}
       - {name: do_location_id, logicalType: integer, physicalType: integer, required: true}
       - {name: payment_type, logicalType: integer, physicalType: integer, required: true}
-      - {name: fare_amount, logicalType: number, physicalType: "numeric(10,2)", required: true}
-      - {name: extra, logicalType: number, physicalType: "numeric(10,2)", required: false}
-      - {name: mta_tax, logicalType: number, physicalType: "numeric(10,2)", required: false}
-      - {name: tip_amount, logicalType: number, physicalType: "numeric(10,2)", required: false}
-      - {name: tolls_amount, logicalType: number, physicalType: "numeric(10,2)", required: false}
-      - {name: improvement_surcharge, logicalType: number, physicalType: "numeric(10,2)", required: false}
-      - {name: congestion_surcharge, logicalType: number, physicalType: "numeric(10,2)", required: false}
-      - {name: airport_fee, logicalType: number, physicalType: "numeric(10,2)", required: false,
-         description: "원본 컬럼명이 달에 따라 Airport_fee. raw 적재 때 소문자로 통일"}
-      - {name: cbd_congestion_fee, logicalType: number, physicalType: "numeric(10,2)", required: false,
-         description: "2025년 이후 파일에만 존재. 그 전 달은 NULL"}
-      - {name: total_amount, logicalType: number, physicalType: "numeric(10,2)", required: true}
+      - {name: fare_amount, logicalType: number, physicalType: "numeric(12,2)", required: true}
+      - {name: extra, logicalType: number, physicalType: "numeric(12,2)", required: true}
+      - {name: mta_tax, logicalType: number, physicalType: "numeric(12,2)", required: true}
+      - {name: tip_amount, logicalType: number, physicalType: "numeric(12,2)", required: true}
+      - {name: tolls_amount, logicalType: number, physicalType: "numeric(12,2)", required: true}
+      - {name: improvement_surcharge, logicalType: number, physicalType: "numeric(12,2)", required: true}
+      - {name: congestion_surcharge, logicalType: number, physicalType: "numeric(12,2)", required: false}
+      - {name: airport_fee, logicalType: number, physicalType: "numeric(12,2)", required: false,
+         description: "라과디아, JFK 공항 승차 건에 붙는 요금. 원본 컬럼명은 2023-02부터 Airport_fee이고 raw 적재 때 소문자로 통일"}
+      - {name: cbd_congestion_fee, logicalType: number, physicalType: "numeric(12,2)", required: false,
+         description: "맨해튼 혼잡 완화 구역 통행료. 2025-01 파일부터 존재하고 그 전 달은 NULL"}
+      - {name: total_amount, logicalType: number, physicalType: "numeric(12,2)", required: true}
+      - {name: request_source, logicalType: string, physicalType: text, required: false,
+         description: "전자 호출이 들어온 경로. CC=콜센터, A=회사 자체 앱, HV로 시작=대형 호출 업체 ID, EH로 시작=전자 호출 업체 ID. 2026-06 파일부터 존재하고 그 전 달은 NULL"}
       - {name: source_file, logicalType: string, physicalType: text, required: true}
     quality:
       - type: sql
@@ -84,7 +86,7 @@ schema:
       - {name: location_id, logicalType: integer, physicalType: integer, required: true, primaryKey: true}
       - {name: borough, logicalType: string, physicalType: text, required: true}
       - {name: zone, logicalType: string, physicalType: text, required: false,
-         description: "'알 수 없음'·'뉴욕 밖' 구역은 비어 있을 수 있음"}
+         description: "원본에 빈 값은 없다. 264번, 265번은 N/A 같은 문자열이 들어 있다"}
       - {name: service_zone, logicalType: string, physicalType: text, required: false}
     quality:
       - type: sql
